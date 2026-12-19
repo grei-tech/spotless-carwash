@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import Washes from '@/src/components/Washes'
+import CalloutCTA from '@/src/components/CalloutCTA'
 import Bays from '@/src/components/Bays'
 import OtherServices from '@/src/components/OtherServices'
 // import Email from '@/src/components/Email'
@@ -452,6 +453,7 @@ export default async function Page() {
       </section>
 
       <Washes />
+      <CalloutCTA />
       <Bays photoOverrides={bayOverrides} />
       <OtherServices />
       {/* <Email /> */}
