@@ -36,7 +36,7 @@ const FALLBACK = {
     phoneLabel: 'Phone · Hours',
     hoursLine: 'Open 7am–10pm, every day',
     directionsLabel: 'Get directions',
-    washesLabel: 'See wash packages',
+washesLabel: 'Join the Wash Club',
     photoBadgeKicker: 'Keep it clean',
     photoBadgeText: 'Touchless automatic wash.',
   },
@@ -161,7 +161,7 @@ export default async function Page() {
   const heroPhoneLabel = pick(hero.phoneLabel, FALLBACK.hero.phoneLabel)
   const heroHoursLine = pick(hero.hoursLine, FALLBACK.hero.hoursLine)
   const heroDirectionsLabel = pick(hero.directionsLabel, FALLBACK.hero.directionsLabel)
-  const heroWashesLabel = pick(hero.washesLabel, FALLBACK.hero.washesLabel)
+const heroWashesLabel = FALLBACK.hero.washesLabel
   const heroBadgeKicker = pick(hero.photoBadgeKicker, FALLBACK.hero.photoBadgeKicker)
   const heroBadgeText = pick(hero.photoBadgeText, FALLBACK.hero.photoBadgeText)
 
@@ -283,12 +283,14 @@ export default async function Page() {
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </a>
-              <Link
-                href="/#washes"
-                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full font-bold text-[15px] border-2 border-white/40 hover:border-white hover:bg-white/10 transition"
-              >
-                {heroWashesLabel}
-              </Link>
+<Link
+  href="/#wash-club"
+  data-wash-club-event="wash_club_click"
+  data-wash-club-source="location_hero"
+  className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full font-bold text-[15px] border-2 border-white/40 hover:border-white hover:bg-white/10 transition"
+>
+  {heroWashesLabel}
+</Link>
             </div>
           </div>
 
